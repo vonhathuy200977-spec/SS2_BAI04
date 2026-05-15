@@ -1,0 +1,35 @@
+CREATE DATABASE UserManagementDB;
+USE UserManagementDB;
+
+CREATE TABLE USERS (
+    UserID INT AUTO_INCREMENT PRIMARY KEY,
+    FullName VARCHAR(100) NOT NULL,
+    Email VARCHAR(100) UNIQUE,
+    Phone INT,
+    CreatedAt DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO USERS (FullName, Email, Phone)
+VALUES
+('Nguyen Van A', 'a@gmail.com', 981234567),
+('Tran Thi B', 'b@gmail.com', 912345678),
+('Le Van C', 'c@gmail.com', 903456789);
+
+SELECT * FROM USERS;
+
+ALTER TABLE USERS
+ADD COLUMN Phone_New VARCHAR(15);
+
+UPDATE USERS
+SET Phone_New = CAST(Phone AS CHAR);
+
+SELECT UserID, FullName, Phone, Phone_New
+FROM USERS;
+
+ALTER TABLE USERS
+DROP COLUMN Phone,
+CHANGE COLUMN Phone_New Phone VARCHAR(15);
+
+DESC USERS;
+
+SELECT * FROM USERS;
